@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вторая жизнь — из чего ты одет?</title>
+<meta name="description" content="Одежда из бутылок, сетей, апельсинов и молока. Листай образы и смотри, из чего сделана каждая вещь.">
+<meta name="theme-color" content="#F1F2F4">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://truealex2011.github.io/2ndLife_IT_po_Puti26/">
+<!-- превью ссылки в мессенджерах и соцсетях -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Вторая жизнь — из чего ты одет?">
+<meta property="og:description" content="Собери образ, просвети его рентгеном и отсортируй мусор, чтобы он стал одеждой.">
+<meta property="og:url" content="https://truealex2011.github.io/2ndLife_IT_po_Puti26/">
+<meta property="og:image" content="https://truealex2011.github.io/2ndLife_IT_po_Puti26/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=140">
+</head>
+<body>
+<noscript><p style="padding:24px;font:18px/1.5 sans-serif">Это интерактивный сайт: включи JavaScript в браузере и обнови страницу.</p></noscript>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#runway"><span class="brand__dot"></span>ВТОРАЯ ЖИЗНЬ<span class="brand__line"></span><span class="brand__sub">из чего ты одет?</span></a>
+  <nav class="top__nav" aria-label="Разделы">
+    <a href="#runway"><i>01</i>Подиум</a>
+    <a href="#process"><i>02</i>Примерочная</a>
+    <a href="#final"><i>03</i>Что делать</a>
+  </nav>
+  <span class="top__count lbl" id="count">01 / 03</span>
+</header>
+
+<main class="screens" id="screens">
+
+  <!-- ============ 1. ПОДИУМ: толпа на кольце → выбор человека → большое меню ============ -->
+  <section class="screen runway is-on" id="runway">
+    <div class="runway__head">
+      <p class="lbl">Коллекция из отходов · 9 образов</p>
+      <h1 class="runway__title">Из чего<br><em>ты одет?</em></h1>
+      <p class="runway__sub">Каждая вещь на подиуме когда-то была бутылкой, сетью или старыми джинсами. Нажми на человека.</p>
+    </div>
+
+    <div class="stage" id="stage" tabindex="0" aria-label="Подиум: листай стрелками, нажми на человека">
+      <div class="halftone halftone--l" aria-hidden="true">ВТОРАЯ</div>
+      <div class="halftone halftone--r" aria-hidden="true">ЖИЗНЬ</div>
+      <div class="stage__actors" id="actors"></div>
+      <span class="stage__sweep" id="sweep"></span>
+      <div class="pins" id="pins"></div>
+    </div>
+
+    <div class="controls">
+      <button class="icon" id="prev" aria-label="Предыдущий образ"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 7H1M7 1L1 7l6 6"/></svg></button>
+      <div class="ticks" id="ticks"></div>
+      <button class="icon auto is-playing" id="auto" aria-label="Автопрокрутка">
+        <svg class="auto__play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+        <svg class="auto__pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h3.5v15H6.5zM14 4.5h3.5v15H14z"/></svg>
+      </button>
+      <button class="icon" id="next" aria-label="Следующий образ"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h24M19 1l6 6-6 6"/></svg></button>
+    </div>
+    <p class="runway__hint"><span></span>Нажми на человека, чтобы разобрать его образ</p>
+
+    <!-- Большое меню выбранного человека -->
+    <aside class="look" id="look" aria-hidden="true" aria-label="Из чего этот образ">
+      <header class="look__head">
+        <button class="look__back" id="lookBack"><span aria-hidden="true">←</span> Все образы</button>
+        <span class="lbl" id="lookIdx">Образ 01 / 09</span>
+      </header>
+      <div class="look__title">
+        <h2 id="lookName">Городской</h2>
+        <p id="lookSum"></p>
+      </div>
+
+      <div class="look__items" id="lookItems"></div>
+
+      <div class="story" id="story">
+        <div class="story__frame" id="storyFrame">
+          <div class="story__layer story__base" id="storyBase"></div>
+          <div class="story__layer story__top" id="storyTop"></div>
+          <span class="story__scan" id="storyScan"></span>
+          <span class="story__count" id="storyCount">01 / 06</span>
+          <button class="story__arrow story__arrow--prev" id="storyPrev" aria-label="Предыдущий этап"><svg width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M25 7H1M7 1L1 7l6 6"/></svg></button>
+          <button class="story__arrow story__arrow--next" id="storyNext" aria-label="Следующий этап"><svg width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h24M19 1l6 6-6 6"/></svg></button>
+          <span class="story__hint">листай →</span>
+        </div>
+        <div class="story__thumbs" id="storyThumbs"></div>
+        <div class="story__text" id="storyText">
+          <p class="story__kicker lbl" id="storyKicker"></p>
+          <h3 id="storyTitle"></h3>
+          <p id="storyDesc"></p>
+          <p class="story__credit" id="storyCredit"></p>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ============ 2. ПРИМЕРОЧНАЯ: лофт, девушка, стеклянные панели, карусель одежды ============ -->
+  <section class="screen fit" id="process">
+    <div class="fit__scene" aria-hidden="true"><div class="fit__bg" id="fitBg"></div><div class="fit__vig"></div></div>
+
+    <!-- Девушка: слои одежды кладутся друг на друга -->
+    <div class="fit__stage" id="fitStage">
+      <div class="fit__girl" id="fitGirl">
+        <span class="fit__shadow"></span>
+        <div class="fit__breath"><div class="fit__layers" id="fitLayers"></div><div class="fit__xrw" id="fitXr"></div><span class="fit__scan" id="fitScan"></span></div>
+        <div class="fit__pins" id="fitPins"></div>
+        <div class="fit__pile" id="fitPile" aria-hidden="true"></div>
+        <p class="fit__ghost">Этой одежды не будет</p>
+      </div>
+    </div>
+
+    <!-- Слева: заголовок, твой образ, кнопка / итог -->
+    <aside class="fit__left glass">
+      <div class="fit__head">
+        <p class="lbl">02 · Примерочная</p>
+        <h2>Собери образ. <em>Потом узнаешь цену.</em></h2>
+        <p class="fit__intro">Листай гардероб справа и одевай её по частям. Каждая вещь здесь сделана из отходов — но из каких и сколько их ушло, узнаешь только в конце.</p>
+      </div>
+      <div class="fit__pick" id="fitPick">
+        <ol class="fit__slots" id="fitSlots"></ol>
+        <button class="fit__go" id="fitGo" disabled>
+          <span class="fit__go-t">Сколько это стоило планете?</span>
+          <span class="fit__go-s" id="fitGoSub">Сначала выбери верх, низ и обувь</span>
+        </button>
+      </div>
+      <div class="fit__res" id="fitRes" aria-live="polite" hidden></div>
+    </aside>
+
+    <!-- Справа: гардероб — категории и карусель -->
+    <aside class="fit__ward glass" id="fitWard">
+      <header class="fit__wh"><h3>Гардероб</h3><span id="fitCount"></span></header>
+      <div class="fit__chips" id="fitTabs" role="tablist">
+        <button role="tab" data-k="top" class="on"><i><svg viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c0 2-1.6 3-4 3S8 5 8 3z"/></svg></i>Верх</button>
+        <button role="tab" data-k="bottom"><i><svg viewBox="0 0 24 24"><path d="M6 3h12l1 18h-5l-2-11-2 11H5z"/></svg></i>Низ</button>
+        <button role="tab" data-k="dress"><i><svg viewBox="0 0 24 24"><path d="M9 2v4l-2 4 2 2-4 10h14l-4-10 2-2-2-4V2"/></svg></i>Платья</button>
+        <button role="tab" data-k="shoes"><i><svg viewBox="0 0 24 24"><path d="M3 17v-6l4-2 3 4 5 1 6 2v3H3zM3 20h18"/></svg></i>Обувь</button>
+      </div>
+      <div class="fit__car" id="fitCar" tabindex="0" aria-label="Карусель одежды: листай стрелками или пальцем, нажми на вещь в центре, чтобы надеть">
+        <div class="fit__track" id="fitGrid"></div>
+        <button class="fit__arr fit__arr--l" id="fitPrev" aria-label="Предыдущая вещь"><svg viewBox="0 0 26 14"><path d="M25 7H1M7 1L1 7l6 6"/></svg></button>
+        <button class="fit__arr fit__arr--r" id="fitNext" aria-label="Следующая вещь"><svg viewBox="0 0 26 14"><path d="M1 7h24M19 1l6 6-6 6"/></svg></button>
+      </div>
+      <div class="fit__cur">
+        <p class="fit__cur-n" id="fitCurName"></p>
+        <button class="fit__wear" id="fitWear">Надеть</button>
+      </div>
+      <div class="fit__dots" id="fitDots"></div>
+      <p class="fit__toast" id="fitToast" aria-live="polite"></p>
+      <div class="fit__scale" id="fitScale" hidden></div>
+    </aside>
+  </section>
+
+  <!-- ============ 3. ТВОЯ ОЧЕРЕДЬ: сортировочная линия — лента, сканер-шредер и баки ============ -->
+  <section class="screen final ln" id="final">
+    <div class="ln__scene" aria-hidden="true"><div class="ln__bg"></div><div class="ln__bg ln__bg--clean"></div><div class="ln__edge"></div><div class="ln__vig"></div></div>
+    <p class="ln__land" id="lnLand" aria-live="polite"></p>
+
+    <div class="ln__stage" id="lnStage">
+      <div class="ln__slot" aria-hidden="true"><span>Сюда сканер разложит сырьё</span></div>
+      <div class="ln__twins" id="lnTwins"></div>
+      <div class="ln__belt" id="lnBelt"></div>
+      <canvas class="ln__fx" id="lnFx" aria-hidden="true"></canvas>
+      <div class="ln__scan" aria-hidden="true"><span class="ln__beam"></span><b class="ln__halo"></b></div>
+    </div>
+
+    <!-- Сверху: заголовок, гардероб из переработки и килограммы; в конце — итог -->
+    <aside class="ln__panel ln__top" id="lnTop">
+      <header class="ln__head">
+        <p class="lbl">03 · Твоя очередь</p>
+        <h2 class="ln__title">Отсортируй. <em>И мусор станет одеждой.</em></h2>
+      </header>
+      <div class="ln__game" id="lnGame">
+        <p class="ln__sub">Перетащи мусор в нужный бак — шредер разберёт его на сырьё для новой вещи.</p>
+        <div class="ln__ward">
+          <p class="ln__wh"><span>Гардероб из переработки</span><b id="lnSaved">0 из 7</b></p>
+          <ol class="ln__slots" id="lnSlots"></ol>
+        </div>
+        <p class="ln__fate">Если это уедет на свалку<b id="lnFate"></b></p>
+        <div class="ln__nums" aria-live="polite">
+          <div class="ln__num" id="lnOkBox"><b id="lnOk">0,0</b><span>кг пошло в дело</span></div>
+          <div class="ln__num ln__num--lost" id="lnLostBox"><b id="lnLost">0,0</b><span>кг уехало на свалку</span></div>
+        </div>
+      </div>
+      <div class="ln__end" id="lnEnd" hidden></div>
+    </aside>
+
+    <p class="ln__msg" id="lnMsg" aria-live="polite"></p>
+
+    <!-- Справа: баки; в конце — что делать дома -->
+    <aside class="ln__panel ln__right" id="lnCtrl">
+      <header class="ln__wh2"><h3>Баки</h3><span>клавиши 1–4</span></header>
+      <div class="ln__bins" id="lnBins" role="group" aria-label="Куда выбросить"></div>
+      <div class="ln__how" id="lnHow" hidden>
+        <ol class="ln__tips">
+          <li><b>Одежду — в контейнер</b><p>Пункты приёма и боксы в магазинах берут даже рваные вещи и обувь.</p></li>
+          <li><b>Пластик — чистым</b><p>Грязная бутылка уходит в отходы. Чистая — в нить для одежды.</p></li>
+          <li><b>Ищи «recycled»</b><p>rPET, ECONYL, Piñatex на ярлыке — вещь уже сделана из отходов.</p></li>
+        </ol>
+      </div>
+      <div class="ln__foot">
+        <p><span>© 2026 Вторая жизнь</span><a href="#runway">В начало ↑</a></p>
+        <small>Фон: <a href="https://commons.wikimedia.org/wiki/File:Garbage_dump_294A0064_S%C3%A3o_Vicente.jpg" target="_blank" rel="noopener">фото Christian Pirkl</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, обрезано и приглушено</small>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<!-- Переключатель экранов -->
+<div class="pager" aria-label="Экраны">
+  <button class="pager__btn" id="up" aria-label="Предыдущий экран"><svg width="14" height="26" viewBox="0 0 14 26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25V1M1 7l6-6 6 6"/></svg></button>
+  <div class="pager__dots" id="dots"></div>
+  <button class="pager__btn" id="down" aria-label="Следующий экран"><svg width="14" height="26" viewBox="0 0 14 26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v24M1 19l6 6 6-6"/></svg></button>
+</div>
+
+
+<script src="js/media.js?v=140"></script>
+<script src="js/data.js?v=140"></script>
+<script src="js/main.js?v=140"></script>
+<script src="js/wardrobe.js?v=140"></script>
+<script src="js/fitting.js?v=140"></script>
+<script src="js/final.js?v=140"></script>
+</body>
+</html>

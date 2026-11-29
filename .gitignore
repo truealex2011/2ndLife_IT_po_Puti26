@@ -1,0 +1,12 @@
+# системные файлы
+Thumbs.db
+desktop.ini
+.DS_Store
+# редакторы и инструменты
+.vscode/
+.idea/
+~$*
+node_modules/
+# архивы и видео для сдачи
+*.zip
+*.mp4
