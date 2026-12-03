@@ -1,4 +1,17 @@
 <p align="center">
+  <b>Перед тем как открыть сайт, посмотрите видео и презентацию.</b><br>
+  В них коротко весь проект: идея, три экрана и как это сделано.
+</p>
+
+<p align="center">
+  <a href="https://github.com/truealex2011/2ndLife_IT_po_Puti26/blob/main/%D0%91%D0%B0%D0%BA%D0%BB%D0%B0%D0%BD%D0%BE%D0%B2_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9_15_%D0%92%D0%B5%D0%B1_%D0%92%D0%98%D0%94%D0%95%D0%9E.mp4"><img src="docs/watch-video.webp" height="52" alt="Смотреть видео о проекте"></a>
+  &nbsp;
+  <a href="https://github.com/truealex2011/2ndLife_IT_po_Puti26/blob/main/%D0%91%D0%B0%D0%BA%D0%BB%D0%B0%D0%BD%D0%BE%D0%B2_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9_15_%D0%92%D0%B5%D0%B1_%D0%9F%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.pptx"><img src="docs/open-deck.webp" height="52" alt="Открыть презентацию, 17 слайдов"></a>
+</p>
+
+<br>
+
+<p align="center">
   <a href="https://truealex2011.github.io/2ndLife_IT_po_Puti26/"><img src="docs/hero.webp" width="100%" alt="Из чего ты одет? Девять человек стоят в ряд. Оранжевый луч проходит по ним, и одежда превращается в бутылки, старые джинсы и свитеры, из которых она сделана"></a>
 </p>
 
